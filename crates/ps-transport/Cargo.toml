@@ -1,6 +1,6 @@
 [package]
-name = "engine-network"
-description = "Projet S: sans-IO encrypted UDP transport (handshake, channels, acks, RTT)"
+name = "ps-transport"
+description = "Project S netcode: sans-IO encrypted UDP transport (handshake, channels, acks, RTT)"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -15,6 +15,10 @@ hkdf.workspace = true
 sha2.workspace = true
 getrandom.workspace = true
 thiserror.workspace = true
+
+[features]
+# Simulated lossy links, for tests and the network lab only.
+linksim = []
 
 [lints]
 workspace = true

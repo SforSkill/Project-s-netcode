@@ -1,0 +1,3 @@
+[rules."*"]
+forbid = ["bevy*", "wgpu*", "winit", "egui*", "sqlx*", "postgres*", "axum*", "hyper*", "reqwest*", "ps-sim*", "ps-server", "ps-netclient", "ps-engine*", "ps-core-protocol"]
+internal = []

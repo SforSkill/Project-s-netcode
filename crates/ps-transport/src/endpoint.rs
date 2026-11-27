@@ -16,7 +16,7 @@
 use crate::conn::Connection;
 use crate::crypto::{KeyPair, derive_keys, prf16, random_bytes};
 use crate::wire::{Reader, Writer};
-use crate::{ACCEPT, CHALLENGE, CONNECT, DATA, HELLO, MAGIC, NetError, PROTOCOL_VERSION, REJECT};
+use crate::{ACCEPT, CHALLENGE, CONNECT, DATA, HELLO, MAGIC, NetError, REJECT, TRANSPORT_VERSION};
 use std::collections::HashMap;
 use std::net::SocketAddr;
 
@@ -170,7 +170,7 @@ impl ServerEndpoint {
                 let version = r.u16()?;
                 let client_pub: [u8; 32] = r.array()?;
                 let client_nonce: [u8; 16] = r.array()?;
-                if version != PROTOCOL_VERSION {
+                if version != TRANSPORT_VERSION {
                     let mut w = Writer::new();
                     w.u8(REJECT)
                         .bytes(&client_nonce)
@@ -334,7 +334,7 @@ impl ClientEndpoint {
         let mut w = Writer::new();
         w.u8(kind)
             .bytes(&MAGIC)
-            .u16(PROTOCOL_VERSION)
+            .u16(TRANSPORT_VERSION)
             .bytes(&self.kp.public)
             .bytes(&self.nonce);
         if let Some(c) = cookie {

@@ -1,4 +1,4 @@
-//! Projet S transport: sans-IO encrypted UDP.
+//! Project S netcode transport: sans-IO encrypted UDP.
 //!
 //! The crate never touches sockets: callers feed received datagrams and send what
 //! it returns. This keeps it testable with simulated links ([`linksim`]) and lets
@@ -7,13 +7,15 @@
 pub mod conn;
 pub mod crypto;
 pub mod endpoint;
+#[cfg(any(test, feature = "linksim"))]
 pub mod linksim;
 pub mod wire;
 
 pub use conn::{Channel, ConnStats, Connection, MAX_MESSAGE, MAX_PACKET};
 pub use endpoint::{ClientEndpoint, ClientState, ServerEndpoint, ServerEvent};
 
-pub const PROTOCOL_VERSION: u16 = 1;
+/// Version of the transport handshake and packet framing (not of the game messages).
+pub const TRANSPORT_VERSION: u16 = 1;
 pub const MAGIC: [u8; 4] = *b"PRJS";
 
 pub(crate) const HELLO: u8 = 0x01;
